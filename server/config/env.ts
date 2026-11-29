@@ -15,6 +15,21 @@ function readNumber(name: string, fallback: number) {
   return Number.isFinite(parsedValue) ? parsedValue : fallback;
 }
 
+function requirePortEnv() {
+  const rawValue = process.env.PORT?.trim();
+
+  if (!rawValue) {
+    throw new Error('Missing required env var PORT');
+  }
+
+  const parsedValue = Number(rawValue);
+  if (!Number.isInteger(parsedValue) || parsedValue < 1 || parsedValue > 65535) {
+    throw new Error(`Invalid PORT value: ${rawValue}`);
+  }
+
+  return parsedValue;
+}
+
 function requirePathEnv(name: string) {
   const value = process.env[name]?.trim();
 
@@ -86,7 +101,7 @@ function resolveFaviconDirectory() {
 
 export const env = {
   nodeEnv: process.env.NODE_ENV ?? 'development',
-  port: readNumber('PORT', 3002),
+  port: requirePortEnv(),
   host: process.env.HOST?.trim() || '0.0.0.0',
   dataRoot: resolveDataRoot(),
   backupRoot: resolveBackupRoot(),

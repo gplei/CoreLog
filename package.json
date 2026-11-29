@@ -5,9 +5,9 @@
   "main": "dist/server.js",
   "scripts": {
     "setup": "tsx server/scripts/setup.ts",
-    "dev": "PORT=3002 NODE_ENV=development tsx watch server/server.ts",
+    "dev": "NODE_ENV=development tsx watch server/server.ts",
     "build": "tsc",
-    "start": "PORT=3001 NODE_ENV=production node dist/server.js",
+    "start": "NODE_ENV=production node dist/server.js",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
@@ -16,7 +16,7 @@
     "dotenv": "^17.4.2",
     "express": "^5.2.1",
     "multer": "^2.1.1",
-    "sharp": "^0.32.0"
+    "sharp": "^0.35.6"
   },
   "devDependencies": {
     "@types/better-sqlite3": "^7.6.13",
